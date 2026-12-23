@@ -1,7 +1,7 @@
 # План реалізації: Parcel Redirection Feature
 
 **Етап:** 4. Implementation Planning
-**Статус:** чернетка, очікує погодження
+**Статус:** погоджено
 **Основа:** [`requirements.md`](requirements.md), [`specification.md`](specification.md) (далі — «Spec»), [`architecture.md`](architecture.md) (далі — «Arch»)
 
 План визначає порядок роботи й спосіб перевірки. Поведінку та архітектурні рішення він не повторює, а посилається на них.
