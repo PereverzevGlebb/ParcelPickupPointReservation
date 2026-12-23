@@ -87,6 +87,14 @@ class EligibilityRulesTest {
     }
 
     @Test
+    fun `id ordering is case sensitive`() {
+        val lower = pickupPoint(id = "a")
+        val upper = pickupPoint(id = "B")
+
+        assertEquals(listOf(upper, lower), EligibilityRules.availablePoints(parcel(), listOf(lower, upper)))
+    }
+
+    @Test
     fun `task data gives A then B for P1`() {
         assertEquals(
             listOf(TestData.A, TestData.B),
