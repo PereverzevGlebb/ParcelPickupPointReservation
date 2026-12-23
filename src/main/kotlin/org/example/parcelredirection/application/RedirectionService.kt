@@ -41,9 +41,7 @@ class RedirectionService(initialData: InitialData) {
         if (!EligibilityRules.isEligible(parcel)) {
             return FindOptionsResult.Found(emptyList())
         }
-        val options = EligibilityRules.availablePoints(parcel, points.values)
-            .map { PointOption(it.id, it.meters) }
-        FindOptionsResult.Found(options)
+        FindOptionsResult.Found(availableOptions(parcel))
     }
 
     /**
@@ -84,7 +82,7 @@ class RedirectionService(initialData: InitialData) {
             return ConfirmResult.Rejected(RedirectionError.PointNotEligible)
         }
         if (!EligibilityRules.hasFreeSlot(point)) {
-            return ConfirmResult.Rejected(RedirectionError.PointFull(alternative = null))
+            return ConfirmResult.Rejected(RedirectionError.PointFull(availableOptions(parcel).firstOrNull()))
         }
 
         ConfirmResult.Confirmed(redirect(parcel, point, key))
@@ -97,9 +95,14 @@ class RedirectionService(initialData: InitialData) {
     private fun findOwnedParcel(callerId: String, parcelId: String): Parcel? =
         parcels[parcelId]?.takeIf { it.owner == callerId }
 
+    /** Must be called with [lock] held. Options are sorted best first. */
+    private fun availableOptions(parcel: Parcel): List<PointOption> =
+        EligibilityRules.availablePoints(parcel, points.values).map { PointOption(it.id, it.meters) }
+
     /** Must be called with [lock] held, after all checks have passed. */
     private fun redirect(parcel: Parcel, point: PickupPoint, key: RequestKey): Receipt {
-        // Create every new value before the first write, so a failure here leaves the state untouched.
+        // Create every new value before the first write, so a failure up to that point leaves the state untouched.
+        // The three writes are not a transaction: an unexpected failure between them is not rolled back.
         val redirectedParcel = parcel.copy(status = ParcelStatus.REDIRECTED)
         val reservedPoint = point.copy(slots = point.slots - 1)
         val receipt = Receipt(UUID.randomUUID().toString(), parcel.id, point.id)

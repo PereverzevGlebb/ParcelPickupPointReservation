@@ -53,6 +53,8 @@ internal class CheckedService(parcels: List<Parcel>, points: List<PickupPoint>) 
 
     fun snapshot(): StateSnapshot = service.snapshot()
 
+    fun findOptions(callerId: String, parcelId: String): FindOptionsResult = service.findOptions(callerId, parcelId)
+
     fun confirm(callerId: String, parcelId: String, pointId: String, requestKey: String): ConfirmResult {
         val before = service.snapshot()
         val result = service.confirm(callerId, parcelId, pointId, requestKey)
