@@ -1,0 +1,14 @@
+{
+  "parcels": [
+    {"id":"P1","owner":"U1","country":"PL","grams":5000,"status":"IN_TRANSIT"},
+    {"id":"P2","owner":"U2","country":"PL","grams":2500,"status":"IN_TRANSIT"},
+    {"id":"P3","owner":"U1","country":"PL","grams":1000,"status":"DELIVERED"}
+  ],
+  "points": [
+    {"id":"A","country":"PL","maxGrams":5000,"slots":1,"meters":800},
+    {"id":"B","country":"PL","maxGrams":8000,"slots":2,"meters":800},
+    {"id":"C","country":"PL","maxGrams":4999,"slots":1,"meters":100},
+    {"id":"D","country":"DE","maxGrams":9000,"slots":1,"meters":200},
+    {"id":"E","country":"PL","maxGrams":9000,"slots":0,"meters":300}
+  ]
+}
