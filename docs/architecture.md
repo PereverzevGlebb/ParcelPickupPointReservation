@@ -1,7 +1,7 @@
 # Архітектура: Parcel Redirection Feature
 
 **Етап:** 3. Architecture Design
-**Статус:** усі відкриті питання закрито; очікує фінального погодження
+**Статус:** погоджено
 **Основа:** [`requirements.md`](requirements.md), [`specification.md`](specification.md) (далі — «Spec»)
 
 ## 1. Огляд рішення

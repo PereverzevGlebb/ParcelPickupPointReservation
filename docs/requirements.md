@@ -1,7 +1,7 @@
 # Вимоги: Parcel Redirection Feature
 
 **Етап:** 1. Requirements Analysis
-**Статус:** чернетка, очікує погодження
+**Статус:** погоджено
 **Джерело:** [`task/original-task.md`](../task/original-task.md)
 
 ## 0. Як читати документ
