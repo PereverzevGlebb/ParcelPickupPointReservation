@@ -26,6 +26,10 @@ application {
     mainClass = "org.example.parcelredirection.cli.MainKt"
 }
 
+tasks.named<JavaExec>("run") {
+    standardInput = System.`in`
+}
+
 tasks.test {
     useJUnitPlatform()
 }

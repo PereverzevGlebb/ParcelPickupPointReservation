@@ -36,22 +36,24 @@ class CommandLineInterface(private val service: RedirectionService) {
         return words
     }
 
-    private companion object {
+    companion object {
         /**
          * A quoted word, a plain word, or a character that fits neither, such as an unclosed quote.
          * The possessive `*+` avoids deep recursion on long arguments.
          */
-        val WORD = Regex(""""((?:[^"\\]|\\.)*+)"(?!\S)|([^\s"]+)(?!\S)|(\S)""")
+        private val WORD = Regex(""""((?:[^"\\]|\\.)*+)"(?!\S)|([^\s"]+)(?!\S)|(\S)""")
 
         /** Only quotes and backslashes can be escaped; any other backslash is an ordinary character. */
-        val ESCAPE = Regex("""\\(["\\])""")
+        private val ESCAPE = Regex("""\\(["\\])""")
 
-        val USAGE = """
-            Invalid command. Available commands:
+        val HELP = """
+            Available commands:
               find <callerId> <parcelId>
               confirm <callerId> <parcelId> <pointId> <requestKey>
               slots
             Quote an argument that is empty or contains spaces: "request 123". Inside quotes use \" and \\.
         """.trimIndent()
+
+        private val USAGE = "Invalid command. $HELP"
     }
 }
